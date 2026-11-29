@@ -1,0 +1,33 @@
+{
+ "settings": {
+  "sites": ["joueclub", "lgr", "philibert"],
+  "alertStoreOnly": false
+ },
+ "watches": [
+  {"id": "etb", "name": "Coffret Dresseur d'Élite (ETB)", "enabled": true, "maxPrice": 65,
+   "keywords": ["30e|30eme|30 ans|30th|anniversaire|celebration", "dresseur d elite|etb|elite trainer"], "exclude": ["descelle|occasion"]},
+  {"id": "upc", "name": "Collection Ultra-Premium (Journée / Soirée)", "enabled": true, "maxPrice": 250,
+   "keywords": ["30e|30eme|30 ans|30th|anniversaire|celebration", "ultra premium|ultra-premium|upc"], "exclude": ["descelle|occasion"]},
+  {"id": "display", "name": "Display / boîte de boosters", "enabled": true, "maxPrice": 220,
+   "keywords": ["30e|30eme|30 ans|30th|anniversaire|celebration", "display|booster box|boite de boosters|36 boosters"], "exclude": ["descelle|occasion"]},
+  {"id": "bundle", "name": "Bundle 6 boosters", "enabled": true, "maxPrice": 40,
+   "keywords": ["30e|30eme|30 ans|30th|anniversaire|celebration", "bundle|6 boosters"], "exclude": ["descelle|occasion"]},
+  {"id": "figurine", "name": "Collection figurine Mew / Mewtwo", "enabled": true, "maxPrice": 45,
+   "keywords": ["30e|30eme|30 ans|30th|anniversaire|celebration", "figurine", "mew|mewtwo"], "exclude": ["descelle|occasion"]},
+  {"id": "metamorph", "name": "Collection Premium Métamorph", "enabled": true, "maxPrice": 70,
+   "keywords": ["30e|30eme|30 ans|30th|anniversaire|celebration", "metamorph|ditto"], "exclude": ["descelle|occasion|peluche"]},
+  {"id": "classeur", "name": "Coffret Classeur", "enabled": true, "maxPrice": 45,
+   "keywords": ["30e|30eme|30 ans|30th|anniversaire|celebration", "classeur"], "exclude": ["descelle|occasion"]},
+  {"id": "poster", "name": "Coffret Collection Poster", "enabled": true, "maxPrice": 35,
+   "keywords": ["30e|30eme|30 ans|30th|anniversaire|celebration", "poster"], "exclude": ["descelle|occasion"]},
+  {"id": "coffret4", "name": "Coffrets 4 boosters (Nymphali / Amphinobi)", "enabled": true, "maxPrice": 35,
+   "keywords": ["30e|30eme|30 ans|30th|anniversaire|celebration", "4 boosters|nymphali|amphinobi"], "exclude": ["descelle|occasion|pokebox|tin"]},
+  {"id": "tins", "name": "Pokébox, tins et mini tins", "enabled": true, "maxPrice": 30,
+   "keywords": ["30e|30eme|30 ans|30th|anniversaire|celebration", "pokebox|tin|mini tin|boite metal"], "exclude": ["descelle|occasion"]},
+  {"id": "duopack", "name": "Duopack 2 boosters", "enabled": true, "maxPrice": 15,
+   "keywords": ["30e|30eme|30 ans|30th|anniversaire|celebration", "2 boosters|duopack"], "exclude": ["descelle|occasion"]},
+  {"id": "booster", "name": "Booster à l'unité", "enabled": false, "maxPrice": 7,
+   "keywords": ["30e|30eme|30 ans|30th|anniversaire|celebration", "booster"], "exclude": ["descelle|occasion|display|coffret|bundle|tin|pokebox|collection|2 boosters|4 boosters"]}
+ ],
+ "customUrls": []
+}

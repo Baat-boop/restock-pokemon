@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#151b26">
+<title>Restock Pokémon</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <img src="icon.svg" alt="" width="28" height="28">
+    <h1>Restock Pokémon</h1>
+  </div>
+  <p class="scan" id="scanInfo" aria-live="polite">Chargement…</p>
+  <button class="btn ghost" id="refreshBtn" type="button">Actualiser</button>
+</header>
+
+<nav class="tabs" aria-label="Sections">
+  <button type="button" class="tab" data-view="suivi" aria-current="page">Mes suivis</button>
+  <button type="button" class="tab" data-view="tous">Tous les produits</button>
+  <button type="button" class="tab" data-view="historique">Historique</button>
+  <button type="button" class="tab" data-view="sites">Sites</button>
+  <button type="button" class="tab" data-view="reglages">Réglages</button>
+</nav>
+
+<main id="app">
+  <section class="view" id="view-suivi">
+    <div class="now" id="nowBox"></div>
+    <div id="watchList"></div>
+  </section>
+
+  <section class="view" id="view-tous" hidden>
+    <div class="filters">
+      <label class="field grow"><span>Rechercher</span>
+        <input type="search" id="q" placeholder="ex. dresseur d'élite, mewtwo, display" autocomplete="off"></label>
+      <label class="field"><span>Site</span><select id="fSite"><option value="">Tous</option></select></label>
+      <label class="field"><span>Stock</span>
+        <select id="fStatus">
+          <option value="">Tous</option>
+          <option value="dispo">Dispo ou précommande</option>
+          <option value="store_only">En magasin seulement</option>
+          <option value="out_of_stock">Rupture</option>
+        </select></label>
+    </div>
+    <p class="count" id="allCount"></p>
+    <ul class="rows" id="allList"></ul>
+  </section>
+
+  <section class="view" id="view-historique" hidden>
+    <h2>Quand ça revient en stock</h2>
+    <p class="hint">Chaque case = un jour et une tranche horaire. Plus c'est foncé, plus il y a eu de retours en stock à ce moment-là (produits suivis).</p>
+    <div class="heat" id="heat"></div>
+    <h2>Derniers changements</h2>
+    <label class="check"><input type="checkbox" id="histWatched" checked> Seulement ce que je suis</label>
+    <ol class="events" id="events"></ol>
+  </section>
+
+  <section class="view" id="view-sites" hidden>
+    <h2>Sites scannés</h2>
+    <ul class="sites" id="sitesOk"></ul>
+    <h2>Sites qui bloquent les robots</h2>
+    <p class="hint">Ces sites refusent les scans automatiques ou n'affichent le stock que dans un navigateur. L'appli ne contourne pas leurs protections. Pour eux, utilise les liens ci-dessous ou une alerte comme PapyMonitor.</p>
+    <ul class="sites" id="sitesBlocked"></ul>
+  </section>
+
+  <section class="view" id="view-reglages" hidden>
+    <div class="savebar" id="saveBar">
+      <p id="saveState">Tes réglages sont à jour.</p>
+      <button class="btn primary" id="saveBtn" type="button" disabled>Enregistrer</button>
+    </div>
+
+    <h2>Ce que je surveille</h2>
+    <p class="hint">Un produit est suivi s'il contient un mot de <em>chaque</em> ligne de mots-clés. Sépare les variantes par <code>|</code>. Exemple : <code>30e|anniversaire</code> puis <code>etb|dresseur d'elite</code>.</p>
+    <div id="watchEdit"></div>
+    <button class="btn" id="addWatch" type="button">Ajouter un suivi</button>
+
+    <h2>Fiches produit ajoutées à la main</h2>
+    <p class="hint">Colle le lien d'une fiche produit (Auchan, une boutique spécialisée…). L'appli lit son stock si le site le permet.</p>
+    <ul class="custom" id="customList"></ul>
+    <form class="addurl" id="addUrlForm">
+      <label class="field grow"><span>Lien de la fiche</span><input type="url" id="newUrl" placeholder="https://…" required pattern="https://.+"></label>
+      <label class="field"><span>Prix max (€)</span><input type="number" id="newUrlMax" min="0" step="0.01" inputmode="decimal"></label>
+      <button class="btn" type="submit">Ajouter la fiche</button>
+    </form>
+
+    <h2>Options</h2>
+    <label class="check"><input type="checkbox" id="optStore"> M'alerter aussi quand c'est dispo seulement en magasin (JouéClub)</label>
+    <fieldset class="sitepick" id="sitePick"><legend>Sites à scanner</legend></fieldset>
+
+    <h2>Connexion pour enregistrer</h2>
+    <p class="hint">Pour enregistrer depuis ce PC ou ce téléphone, colle une fois un jeton GitHub limité à ce seul dépôt (droit « Contents : lecture et écriture »). Il reste sur cet appareil et n'est envoyé qu'à GitHub.</p>
+    <div class="token">
+      <label class="field grow"><span>Jeton GitHub</span><input type="password" id="token" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></label>
+      <button class="btn" id="tokenSave" type="button">Retenir sur cet appareil</button>
+      <button class="btn ghost" id="tokenForget" type="button">Oublier</button>
+    </div>
+    <p class="hint" id="tokenState"></p>
+  </section>
+</main>
+
+<template id="rowTpl">
+  <li class="row">
+    <img class="thumb" alt="" loading="lazy" referrerpolicy="no-referrer">
+    <div class="info">
+      <a class="title" target="_blank" rel="noopener noreferrer"></a>
+      <p class="meta"></p>
+    </div>
+    <div class="side">
+      <span class="pill"></span>
+      <span class="price"></span>
+    </div>
+  </li>
+</template>
+
+<script src="app.js" defer></script>
+</body>
+</html>

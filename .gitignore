@@ -1,0 +1,6 @@
+# Résultats de scan : publiés sur la branche « data » par GitHub Actions
+docs/data/status.json
+docs/data/history.json
+__pycache__/
+.env
+.claude/settings.local.json
